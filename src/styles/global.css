@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-sand-bg text-sand-ink font-body antialiased;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-sans font-extrabold tracking-tight text-sand-ink;
+}
+
+a {
+  @apply text-sand-accentDeep underline-offset-2;
+}
+
+a:hover {
+  @apply underline;
+}
+
+/* External link marker */
+a.ext::after {
+  content: " ↗";
+  font-size: 0.8em;
+}
+
+/* Pending verification cells (never guess data) */
+.pending {
+  @apply inline-block rounded px-1.5 py-0.5 text-xs font-semibold uppercase tracking-wide;
+  background-color: #f3e8d2;
+  color: #8a6d3b;
+}
+
+/* Rarity chips */
+.chip {
+  @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-bold text-white;
+}
+.chip-common {
+  background-color: #4d7c0f;
+}
+.chip-uncommon {
+  background-color: #0f766e;
+}
+.chip-rare {
+  background-color: #1d4ed8;
+}
+.chip-epic {
+  background-color: #7e22ce;
+}
+.chip-legendary {
+  background-color: #b45309;
+}
+.chip-pending {
+  background-color: #a89880;
+}
+
+/* Version / edition labels */
+.edition-label {
+  @apply inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-bold uppercase tracking-wider;
+}
+.edition-3d {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+.edition-25d {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+.edition-both {
+  background-color: #ede9fe;
+  color: #5b21b6;
+}
+
+/* Hover tooltips (CSS-only, no JS) — shared site-farm convention */
+.tip {
+  position: relative;
+  cursor: help;
+  border-bottom: 1px dotted #9a8c78;
+}
+.tip > .tip-body {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  z-index: 40;
+  width: max-content;
+  max-width: 260px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #2a2118;
+  border: 1px solid #4a3d2d;
+  box-shadow: 0 6px 18px rgba(42, 33, 24, 0.25);
+  color: #f7f1e6;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity 0.12s ease,
+    transform 0.12s ease;
+  pointer-events: none;
+}
+.tip:hover > .tip-body,
+.tip:focus-within > .tip-body {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Data tables */
+.table-wrap {
+  @apply overflow-x-auto rounded-xl border border-sand-border bg-sand-surface;
+}
+table.data {
+  @apply w-full min-w-[640px] border-collapse text-sm;
+}
+table.data th {
+  @apply bg-sand-band text-sand-bandText px-4 py-3 text-left text-xs font-bold uppercase tracking-wider;
+}
+table.data td {
+  @apply border-t border-sand-border px-4 py-3 align-top;
+}
+table.data tbody tr:nth-child(even) {
+  background-color: #fbf7ee;
+}

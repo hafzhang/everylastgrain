@@ -1,0 +1,266 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import VersionBar from "../../components/VersionBar.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Faq from "../../components/Faq.astro";
+import { OFFICIAL, SITE } from "../../data/site";
+import { OASIS_ENDINGS, OASIS_RELICS, OASIS_TOOLS } from "../../data/oasis";
+
+const toolCount = OASIS_TOOLS.length;
+const relicCount = OASIS_RELICS.length;
+const endingCount = OASIS_ENDINGS.length;
+
+const title =
+  "Where to Play Every Last Grain — itch.io, Mana Co-op & 2.5D Edition";
+const description =
+  "Every legitimate way to play Every Last Grain: the official itch.io build, the 1–4 player Mana co-op version, the 2.5D Oasis Edition, and why third-party embeds stopped working after Update 12.";
+
+const faq = [
+  {
+    q: "Do I need to download or install anything to play?",
+    a: "No download or installation is required for any legitimate version. The official 3D build runs as an HTML5 game inside your browser from the itch.io page, the Mana co-op version runs in a supported desktop browser, and the 2.5D Oasis Edition runs directly in desktop or mobile browsers. Any site offering an APK or installer for Every Last Grain is not an official distribution channel.",
+  },
+  {
+    q: "What is the difference between the itch.io demo and the Mana version?",
+    a: "The itch.io build is Oliver Kuso's official single-player demo focused on the Lot Edge area, which the developer estimates takes about half an hour to clear. The Mana version is the full first-person co-op game for one to four players, set in one shared desert world where every dug hole persists for the whole session, and Mana's official page puts a full clear at 60 to 90 minutes. Both are browser games designed for mouse and keyboard on desktop hardware.",
+  },
+  {
+    q: "Is it safe to use third-party sites that still show a play panel?",
+    a: "Sites that embed the game inside their own pages stopped being functional hosts on November 23, 2026, because Update 12 made the game run only on the official itch.io page and show a redirect button elsewhere. Such panels cannot run the real game anymore, and pages surrounding them with their own ads were the exact problem the developer named in the Update 12 post. The safe path is to follow the redirect to itch.io or use one of the first-party links on this page.",
+  },
+  {
+    q: "Is the 2.5D Oasis Edition an official version?",
+    a: `The 2.5D Oasis Edition is not made by Oliver Kuso. It is an independently produced fan remake with its own 2.5D world, ${toolCount} tools, ${relicCount} relics, four biomes, ${endingCount} endings and a separate browser save system. Its own site clearly labels it as an independent fan game and links back to the official 3D original, so treating it as a separate game rather than a replacement for the official build is the correct way to use it.`,
+  },
+  {
+    q: "Can my progress move between itch.io, Mana and the 2.5D edition?",
+    a: "Progress cannot be shared across the three because they are separate games with separate storage. The itch.io demo keeps its own browser save, the Mana co-op version runs on the Mana platform, and the 2.5D Oasis Edition stores its own terrain, cash and relics in the browser with an optional portable save code. Nothing carries over automatically between them.",
+  },
+  {
+    q: "How can I tell whether an Every Last Grain play link is legitimate?",
+    a: "A legitimate link points to one of three first-party destinations: Oliver Kuso's itch.io page for the 3D original, mana.gs for the co-op full game, or the 2.5D edition's own site for the fan remake. Legitimate pages never ask for a download, an installer, a payment or an account to start playing, and the official Discord linked from the itch.io page is the developer's own channel for reporting copies that appear somewhere they should not.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <VersionBar edition="both" />
+
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "Where to Play" },
+      ]}
+    />
+
+    <h1 class="mt-4 text-3xl sm:text-4xl">Where to Play Every Last Grain</h1>
+    <p class="mt-4 text-lg leading-relaxed text-sand-muted">
+      There are three legitimate ways to play, and they are three different
+      games or platforms. This page lists each one, explains the November 23
+      embed lockdown, and gives you a platform status table checked on
+      {SITE.checkedDate}.
+    </p>
+
+    <!-- 1. itch.io -->
+    <section class="mt-10">
+      <h2 class="text-2xl">1. The official 3D demo on itch.io</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        Oliver Kuso publishes the 3D original only on his itch.io page. It is
+        a free HTML5 browser build — no account, download or payment needed.
+      </p>
+      <ol class="mt-4 list-decimal space-y-2 pl-6 leading-relaxed text-sand-muted">
+        <li>
+          Open the
+          <a class="ext" href={OFFICIAL.itch} target="_blank" rel="noopener">
+            official Every Last Grain itch.io page
+          </a>.
+        </li>
+        <li>Click <strong>Run game</strong>; the build starts in the browser.</li>
+        <li>
+          Use mouse and keyboard, ideally fullscreen — the developer lists
+          this as the recommended way to play.
+        </li>
+        <li>
+          Follow the itch.io page to be notified when the full game expands
+          beyond the Lot Edge demo (oases, a shipwreck, a pyramid and a
+          sandstorm are on the published roadmap).
+        </li>
+      </ol>
+    </section>
+
+    <!-- 2. Mana -->
+    <section class="mt-10">
+      <h2 class="text-2xl">2. The full co-op game on Mana</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        The full game is hosted on
+        <a class="ext" href={OFFICIAL.mana} target="_blank" rel="noopener">Mana</a>,
+        a desktop browser platform. Mana's official listing describes a
+        first-person co-op game for <strong>1–4 players</strong> with these
+        confirmed details:
+      </p>
+      <ul class="mt-4 list-disc space-y-2 pl-6 leading-relaxed text-sand-muted">
+        <li>
+          You carry sand back to camp, where it is melted into glass and sold
+          for coins.
+        </li>
+        <li>
+          Tools progress from a teaspoon and trowel through a shovel and
+          bucket, a wheelbarrow and a vacuum, up to machines and a desert
+          eater that swallows whole dunes.
+        </li>
+        <li>
+          The desert is one shared world: every hole stays dug for everyone in
+          the session.
+        </li>
+        <li>
+          A full clear takes about <strong>60 to 90 minutes</strong>; keyboard
+          and mouse on a desktop browser are required.
+        </li>
+      </ul>
+      <a
+        class="mt-4 inline-block rounded-xl bg-sand-accent px-5 py-3 font-bold text-white no-underline"
+        href={OFFICIAL.manaPlay}
+        target="_blank"
+        rel="noopener"
+      >
+        Open the Mana game page ↗
+      </a>
+    </section>
+
+    <!-- 3. 2.5D -->
+    <section class="mt-10">
+      <h2 class="text-2xl">3. The fan-made 2.5D Oasis Edition</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        The
+        <a class="ext" href={OFFICIAL.oasis} target="_blank" rel="noopener">
+          2.5D Oasis Edition
+        </a>
+        is a separate, independently made browser game inspired by the
+        original. It uses a 2.5D desert heightmap, {toolCount} tools, {relicCount} relics,
+        four biomes, helper drones and {endingCount} endings, and it is the only one of
+        the three that officially supports mobile touch play. Its saves are
+        completely separate from the 3D original, and its own page labels it
+        as an unofficial fan game while linking to the real itch.io build.
+      </p>
+    </section>
+
+    <!-- Update 12 timeline -->
+    <section class="mt-10">
+      <h2 class="text-2xl">What happened on November 23 — the Update 12 timeline</h2>
+      <div class="mt-4 space-y-4">
+        <div class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <p class="font-bold">Before November 23, 2026</p>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+            Third-party sites began embedding the game inside their own pages,
+            surrounding it with their own advertising; the developer notes one
+            operator even released a separate game under the same name.
+          </p>
+        </div>
+        <div class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <p class="font-bold">November 23 — Update 12: “The real one lives here”</p>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+            Oliver Kuso announced that Every Last Grain would run only on its
+            itch.io page. Opening it elsewhere now produces a button that
+            sends players straight to the official page. Nothing changed for
+            players already playing on itch.io — same game, same progress.
+          </p>
+        </div>
+        <div class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <p class="font-bold">The guide-site rule, in the developer's own words</p>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+            “Guides, videos, streams and fan art are more than welcome. Just
+            link to this page instead of putting the game on your own site.”
+            This guide follows that rule literally, which is why every play
+            link here points to a first-party page.
+          </p>
+          <a
+            class="mt-3 inline-block text-sm font-bold"
+            href={OFFICIAL.update12}
+            target="_blank"
+            rel="noopener"
+          >
+            Read the full Update 12 post on itch.io ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform status table -->
+    <section class="mt-10">
+      <h2 class="text-2xl">Platform status (checked {SITE.checkedDate})</h2>
+      <div class="table-wrap mt-4">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>3D Original</th>
+              <th>Mana co-op</th>
+              <th>2.5D Oasis Edition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Desktop browser</td>
+              <td>Yes — itch.io, mouse and keyboard</td>
+              <td>Yes — desktop browser only per Mana's page</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Mobile / touch browser</td>
+              <td>No — official page recommends desktop fullscreen</td>
+              <td>No — Mana states the game is designed for desktop</td>
+              <td>Yes — touch controls supported</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Steam</td>
+              <td colspan="3">No Steam page or wishlist announced by any official channel as of {SITE.checkedDate}</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">PS5, Xbox or Switch</td>
+              <td colspan="3">No console version announced by any official channel as of {SITE.checkedDate}</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">APK / offline installer</td>
+              <td colspan="3">None exists officially; do not install files from third-party “download” pages</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-10 rounded-2xl border-2 border-sand-accent/40 bg-sand-accentSoft/60 p-6">
+      <h2 class="text-2xl">No official mobile app</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        The Google Play packages <code>com.wh.every.last</code> and
+        <code>com.tiga.car.race</code> are not published by Oliver Kuso or
+        Peakle Unlimited. Do not treat a same-name icon as proof of an official
+        release. Our <a href="/mobile/">mobile app safety guide</a> explains the
+        publisher evidence, legitimate browser options and APK risks without
+        linking to either unofficial listing.
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl">Related guides</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        <a href="/finds/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline">
+          <h3 class="text-lg">3D Original Finds</h3>
+          <p class="mt-2 text-sm text-sand-muted">Open the row-by-row buried-finds table for the official 3D game.</p>
+        </a>
+        <a href="/mobile/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline">
+          <h3 class="text-lg">Mobile App Safety</h3>
+          <p class="mt-2 text-sm text-sand-muted">Check unofficial package names and find the legitimate mobile-browser route.</p>
+        </a>
+        <a href="/unblocked/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline">
+          <h3 class="text-lg">What “Unblocked” Means</h3>
+          <p class="mt-2 text-sm text-sand-muted">Understand the search term and why official links replace broken embeds.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="mt-12">
+      <Faq items={faq} />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,248 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import VersionBar from "../../components/VersionBar.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Faq from "../../components/Faq.astro";
+import { OFFICIAL, SITE } from "../../data/site";
+
+const title = "Every Last Grain Unblocked: Official Browser Access";
+const description =
+  "Every Last Grain unblocked is a search term, not a separate version. Find official browser access, Update 12 embed changes, and APK safety guidance.";
+const modifiedTime = "2026-12-06";
+
+const faq = [
+  {
+    q: "Is there an official “unblocked” version of Every Last Grain?",
+    a: "There is no official unblocked version of Every Last Grain, because the word describes a search habit rather than a build. Portals use it for pages that stay reachable on filtered networks, while the developer distributes the 3D original only on itch.io and the co-op game only on Mana.",
+  },
+  {
+    q: "Did Update 12 make the game available on more sites?",
+    a: "Update 12 did the opposite: from November 23, 2026, the game runs only on its official itch.io page, and opening it elsewhere shows a button that sends players back to that page. Oliver Kuso announced the change under the title “The real one lives here” after third-party sites embedded the game with their own ads around it.",
+  },
+  {
+    q: "Where can I actually play Every Last Grain without an embed?",
+    a: "You can play without an embed on three first-party pages: Oliver Kuso's itch.io page for the 3D original, Mana's game page for the one-to-four-player co-op version, and the 2.5D Oasis Edition's own site for the fan remake. All three run in a browser and none requires a download.",
+  },
+  {
+    q: "Are “unblocked download” or APK pages a safe way to play?",
+    a: "Unblocked download and APK pages are not a safe or official way to play, because they offer files that no official channel published. This guide links none of them, cannot vouch for their contents, and treats any installer carrying the game's name as unrelated software.",
+  },
+  {
+    q: "Does this guide explain how to get around a school or workplace block?",
+    a: "This guide does not describe, suggest or endorse any way to bypass network restrictions, because network filters belong to the people who run the network. It recommends following the policy that applies to you and opening the official browser pages only on a network where access is permitted.",
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  modifiedTime={modifiedTime}
+>
+  <VersionBar edition="both" />
+
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "What “Unblocked” Means" },
+      ]}
+    />
+
+    <h1 class="mt-4 text-3xl sm:text-4xl">
+      What “Unblocked” Means for Every Last Grain
+    </h1>
+    <p class="mt-4 text-lg leading-relaxed text-sand-muted">
+      “Unblocked” is a search word, not a version of Every Last Grain. Browser game
+      portals borrowed the label to describe pages that stay reachable on school,
+      library or workplace networks, and search suggestions now attach it to almost
+      every popular browser game. No official channel has released an “unblocked”
+      build, and the game is not distributed as a file that such a filter would
+      block in the first place: it is a free browser game on itch.io, a co-op game
+      on Mana, and a separate fan-made 2.5D edition on its own site. This page
+      defines the word, points to the official pages, and explains why a keyword is
+      not an entry point.
+    </p>
+
+    <!-- Definition -->
+    <section class="mt-10">
+      <h2 class="text-2xl">A search habit, not a game version</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        The word dates from the era of portal sites that mirrored small browser
+        games under an “unblocked” heading. It described a network condition — a
+        page the reader could reach while a filter was active — and never a
+        different build of a game. Nothing about that history fits Every Last
+        Grain. The 3D original is a Unity browser build published by Oliver Kuso on
+        itch.io, the co-op version is hosted by Mana, and the fan remake lives on
+        its own site. No official channel uses the term, no separate “unblocked
+        edition” exists, and searching for one only surfaces pages that reuse the
+        keyword to attract traffic.
+      </p>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        When a result says “Every Last Grain unblocked”, read it as a page that
+        wants the search term, not as a release note. A version number, a changelog
+        or an official link is the kind of evidence that would matter; the label
+        alone is not.
+      </p>
+    </section>
+
+    <!-- Update 12 -->
+    <section class="mt-10">
+      <h2 class="text-2xl">What Update 12 actually changed</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        On November 23, 2026, Oliver Kuso published Update 12 under the title “The
+        real one lives here”. The post explained that copies of the game had
+        appeared on other sites, embedded inside their own pages with their own ads
+        around them, and that from then on the game would run only on its itch.io
+        page. Opening it anywhere else now shows a button that sends the player to
+        the official page, while players already on itch.io kept the same game and
+        the same progress.
+      </p>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        That decision is the direct answer to most “unblocked” searches. A
+        third-party embed is no longer a working copy of the game; it is a frame
+        that either redirects or shows nothing playable. The
+        <a class="ext" href={OFFICIAL.update12} target="_blank" rel="noopener">
+          full Update 12 post on itch.io
+        </a>
+        is short and worth reading in the developer's own words, and the same post
+        explicitly welcomes guides that link to the official page instead of
+        embedding the game.
+      </p>
+    </section>
+
+    <!-- Official entries -->
+    <section class="mt-10">
+      <h2 class="text-2xl">The only official entry points</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        Three first-party pages, and nothing else, are the legitimate way to play.
+        This has been the case since Update 12 and was rechecked on
+        {SITE.checkedDate}.
+      </p>
+      <ul class="mt-4 space-y-3">
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <p class="font-bold">3D original — Oliver Kuso's itch.io page</p>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+            <a class="ext" href={OFFICIAL.itch} target="_blank" rel="noopener">
+              The official itch.io build
+            </a>
+            is free, runs in the browser, and is the only place the 3D original runs
+            after Update 12. It is built around mouse and keyboard, and the
+            developer recommends desktop fullscreen.
+          </p>
+        </li>
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <p class="font-bold">Full co-op game — Mana's game page</p>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+            <a class="ext" href={OFFICIAL.mana} target="_blank" rel="noopener">
+              The Mana listing
+            </a>
+            covers the full first-person game for one to four players, with one
+            shared desert where every dug hole stays dug for the whole session. A
+            full clear is estimated at 60 to 90 minutes, and keyboard and mouse on a
+            desktop browser are required.
+          </p>
+        </li>
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <p class="font-bold">2.5D Oasis Edition — the fan remake's own site</p>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+            <a class="ext" href={OFFICIAL.oasis} target="_blank" rel="noopener">
+              The Oasis Edition site
+            </a>
+            hosts a separate game with its own tools, relics, biomes, endings and
+            saves, and it is the only one of the three that officially supports touch
+            play. It is not a replacement for the official 3D build.
+          </p>
+        </li>
+      </ul>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        All three are browser pages. None offers an installer, none asks for an
+        account to start, and none needs a code from a video or a download list.
+      </p>
+    </section>
+
+    <!-- APK / download risk -->
+    <section class="mt-10">
+      <h2 class="text-2xl">Why “unblocked download” pages are not a shortcut</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        Pages that pair the keyword with a download list are offering files, not
+        access. Those files are not published by Oliver Kuso, the Mana team or the
+        2.5D maker, so nobody official can confirm what they contain, and a page
+        built to catch a search term has every incentive to bundle something extra.
+        This guide lists no such files, links to none of them and gives no
+        installation steps; the absence is deliberate rather than an oversight.
+      </p>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        There is also a consistency problem. The official game receives fixes and
+        save protections in the browser build, so a packaged copy is frozen at
+        whatever state it was repacked from and will never match the game described
+        on official pages. An installer is not an alternative door into the same
+        room; it is a separate, unaccountable file.
+      </p>
+    </section>
+
+    <!-- Network policy -->
+    <section class="mt-10 rounded-2xl border-2 border-sand-accent/40 bg-sand-accentSoft/60 p-6">
+      <h2 class="text-2xl">Network filters and this guide's position</h2>
+      <p class="mt-3 leading-relaxed text-sand-ink/90">
+        If a school, employer, library or service provider blocks a site, that
+        decision belongs to the operator of the network. This page does not
+        describe, suggest or link to any method for bypassing such restrictions,
+        and it will not pretend that a workaround is an official route to the game.
+        The advice here is plain: follow the policy that applies to you, and open
+        the official browser pages only on a network where access is permitted. The
+        game will still be there, unchanged, when you reach an allowed connection.
+      </p>
+    </section>
+
+    <!-- Recognising official -->
+    <section class="mt-10">
+      <h2 class="text-2xl">How to recognise an official page</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6 leading-relaxed text-sand-muted">
+        <li>
+          The address belongs to one of three first-party hosts:
+          <code class="rounded bg-sand-card px-1.5 py-0.5 font-mono text-sm">
+            oliver-kuso.itch.io
+          </code>,
+          <code class="rounded bg-sand-card px-1.5 py-0.5 font-mono text-sm">
+            mana.gs
+          </code>
+          or
+          <code class="rounded bg-sand-card px-1.5 py-0.5 font-mono text-sm">
+            everylastgraingame.com
+          </code>.
+        </li>
+        <li>
+          The page behaves like a normal browser game page: no installer prompt, no
+          countdown and no “download now” panel.
+        </li>
+        <li>
+          The page does not advertise an “unblocked” build, because no such build
+          exists.
+        </li>
+        <li>
+          Official pages link back to the developer's itch.io page or devlog rather
+          than to a mirror, a file host or a keyword page.
+        </li>
+      </ul>
+    </section>
+
+    <!-- Internal links -->
+    <section class="mt-10 rounded-2xl border border-sand-border bg-sand-card p-5">
+      <h2 class="text-xl">Keep reading</h2>
+      <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+        The platform-by-platform status table is on
+        <a href="/where-to-play/">Where to Play</a>, and the phone-specific answer
+        is on <a href="/mobile/">Mobile App Status</a>. If you are here for game
+        data, the 3D original's finds are on
+        <a href="/finds/">the 3D Finds guide</a>, and the full guide starts at
+        <a href="/">the home page</a>.
+      </p>
+    </section>
+
+    <div class="mt-12">
+      <Faq items={faq} />
+    </div>
+  </div>
+</BaseLayout>

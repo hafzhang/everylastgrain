@@ -1,0 +1,42 @@
+---
+// Single source of truth: the same items render the visible FAQ and the
+// FAQPage JSON-LD. Answers must be full declarative sentences (site-farm
+// rule: never answer with "Yes." / "No." alone).
+interface FaqItem {
+  q: string;
+  a: string;
+}
+interface Props {
+  items: FaqItem[];
+  heading?: string;
+}
+const { items, heading = "Frequently asked questions" } = Astro.props;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+---
+
+<section aria-label={heading}>
+  <h2 class="mb-4 text-2xl">{heading}</h2>
+  <div class="space-y-3">
+    {
+      items.map((item) => (
+        <div class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-base font-bold">{item.q}</h3>
+          <p class="mt-2 leading-relaxed text-sand-muted">{item.a}</p>
+        </div>
+      ))
+    }
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</section>

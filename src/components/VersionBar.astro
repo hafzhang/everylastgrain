@@ -1,0 +1,27 @@
+---
+import { SITE, EDITION_LABEL, type Edition } from "../data/site";
+
+interface Props {
+  edition: Edition;
+}
+const { edition } = Astro.props;
+const labelClass =
+  edition === "3d"
+    ? "edition-3d"
+    : edition === "25d"
+      ? "edition-25d"
+      : "edition-both";
+---
+
+<div class="bg-sand-band text-sand-bandText">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 text-xs sm:text-sm">
+    <span class="font-semibold">
+      Covers {SITE.latestUpdate} ({SITE.latestUpdateDate})
+    </span>
+    <span aria-hidden="true">·</span>
+    <span>Last checked {SITE.checkedDate}</span>
+    <span class="ml-auto">
+      <span class={`edition-label ${labelClass}`}>{EDITION_LABEL[edition]}</span>
+    </span>
+  </div>
+</div>

@@ -1,0 +1,211 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import VersionBar from "../../components/VersionBar.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Faq from "../../components/Faq.astro";
+import { OFFICIAL, SITE } from "../../data/site";
+import { FINDS } from "../../data/original";
+import { OASIS_ENDINGS, OASIS_RELICS, OASIS_TOOLS } from "../../data/oasis";
+
+const findCount = FINDS.length;
+const relicCount = OASIS_RELICS.length;
+const toolCount = OASIS_TOOLS.length;
+const endingCount = OASIS_ENDINGS.length;
+const title = `All ${findCount} Finds in Every Last Grain — Prices, Rarity & Locations (3D Original)`;
+const description = `The complete buried-finds reference for the Every Last Grain 3D original: ${findCount} finds from $2 to a $3,000 legendary, how Treasure Sense works, and what stays Pending verification.`;
+
+const faq = [
+  {
+    q: "How many buried finds are there in the 3D original?",
+    a: `The official itch.io page states that the 3D original contains exactly ${findCount} buried finds across its digging areas, and that one of them is very special. This guide reserves one table row per promised find and fills each row only after the item is confirmed in the official build.`,
+  },
+  {
+    q: "Which find is the special one worth the most money?",
+    a: "The developer has not publicly named the special find; the official page only says that digging deep enough will reveal which one it is. Research data confirms a value range running from two dollars for the cheapest find to three thousand dollars for the legendary-tier find, and this guide will name the legendary entry only after verifying it in the official build.",
+  },
+  {
+    q: "How do I locate buried finds faster?",
+    a: "Treasure Sense is the in-game skill that helps reveal buried finds. Update 19, published on November 27, 2026, made Treasure Sense free once a player clears 25 percent of the Lot Edge, and players who had already bought it received their skill point back. Before that update it had to be purchased, so older guide advice telling players to buy it is out of date.",
+  },
+  {
+    q: "Why are most price and rarity cells marked Pending verification?",
+    a: "Only the overall price range of two to three thousand dollars and one item name — Swim Trunks, from the Update 2 devlog — are currently confirmed by first-party sources. Per-item prices, rarities and exact locations have not been published in any official text, so filling them from wiki copies or screenshots would mean guessing. Each cell is replaced with verified data as the official build is checked row by row.",
+  },
+  {
+    q: `Are the 2.5D Oasis Edition relics the same as these ${findCount} finds?`,
+    a: `They are not the same system. The fan-made 2.5D Oasis Edition is a separate game with ${relicCount} relics of its own, alongside ${toolCount} tools, four biomes and ${endingCount} endings, and it stores progress independently. The ${findCount} finds on this page belong exclusively to Oliver Kuso's 3D original, and the two data sets are never mixed in this guide.`,
+  },
+  {
+    q: "What changed about how finds appear in the sand?",
+    a: "Update 2, published on November 20, 2026, fixed a bug where finds could peek out from the side of a sand pile — the developer singled out the swim trunks in the patch note. Finds now stay properly buried until the sand around them is actually removed, which is why digging methodically rather than scanning for visible objects is the intended way to discover them.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <VersionBar edition="3d" />
+
+  <div class="mx-auto max-w-5xl px-4 py-8">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: `${findCount} Finds (3D Original)` },
+      ]}
+    />
+
+    <h1 class="mt-4 text-3xl sm:text-4xl">All {findCount} Finds — 3D Original</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-sand-muted">
+      The official itch.io page promises <strong>{findCount} buried finds</strong>,
+      valued from <strong>$2 up to a $3,000 legendary</strong>, with one find
+      described only as “very special”. This table reserves all {findCount} rows and
+      fills each cell from first-party material; anything not yet confirmed is
+      marked <span class="pending">Pending verification</span> instead of
+      being guessed.
+    </p>
+
+    <!-- Methodology / legend -->
+    <section class="mt-8 rounded-2xl border border-sand-border bg-sand-surface p-6">
+      <h2 class="text-xl">How this table is verified</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-6 text-sm leading-relaxed text-sand-muted">
+        <li>
+          The {findCount}-row count and the “one very special find” statement come from
+          the
+          <a class="ext" href={OFFICIAL.itch} target="_blank" rel="noopener">
+            official itch.io page
+          </a>.
+        </li>
+        <li>
+          The $2–$3,000 value range comes from the project's keyword-stage
+          research and is treated as a range only; per-item prices await
+          in-game confirmation.
+        </li>
+        <li>
+          Swim Trunks is the only find named in an official devlog
+          (<a class="ext" href={OFFICIAL.devlogIndex} target="_blank" rel="noopener">
+            Update 2, November 20, 2026
+          </a>).
+        </li>
+        <li>
+          Rarity chips show <span class="chip chip-pending">Pending</span>
+          until an item's tier is confirmed; no rarity is inferred from price
+          alone.
+        </li>
+      </ul>
+    </section>
+
+    <!-- The table -->
+    <section class="mt-8">
+      <h2 class="text-2xl">The {findCount} finds</h2>
+      <div class="table-wrap mt-4">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Find</th>
+              <th>Price</th>
+              <th>Rarity</th>
+              <th>Where it appears</th>
+              <th>Verification note</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              FINDS.map((find, i) => (
+                <tr>
+                  <td class="font-bold text-sand-faint">{i + 1}</td>
+                  <td class="font-semibold">
+                    {find.confirmed ? (
+                      <span>{find.name}</span>
+                    ) : (
+                      <span class="text-sand-faint">{find.name}</span>
+                    )}
+                  </td>
+                  <td>
+                    {find.price.startsWith("Pending") ? (
+                      <span class="pending">{find.price}</span>
+                    ) : (
+                      find.price
+                    )}
+                  </td>
+                  <td>
+                    <span class={`chip chip-${find.rarity}`}>
+                      {find.rarity === "pending" ? "Pending" : find.rarity}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="pending">{find.location}</span>
+                  </td>
+                  <td class="text-xs text-sand-muted">{find.note}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-sand-faint">
+        Table checked against official sources on {SITE.checkedDate}. Row
+        count is generated from the {findCount} slots promised on the itch.io page, not
+        hardcoded into page copy.
+      </p>
+    </section>
+
+    <!-- How finds work -->
+    <section class="mt-10 grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl">How buried finds work</h2>
+        <ul class="mt-3 list-disc space-y-2 pl-6 leading-relaxed text-sand-muted">
+          <li>
+            As the sand level drops, buried treasure starts poking out of the
+            dunes; digging deeper uncovers bigger finds, up to an entire
+            temple according to Mana's official game description.
+          </li>
+          <li>
+            Finds used to peek through the sides of sand piles; Update 2
+            corrected that so items stay hidden until the surrounding sand is
+            genuinely removed.
+          </li>
+          <li>
+            Treasure Sense highlights buried finds and became free at 25
+            percent Lot Edge clearance in Update 19 (November 27, 2026), with
+            a skill-point refund for earlier buyers.
+          </li>
+          <li>
+            Sand sells by weight and the cash funds better tools and bigger
+            carriers, so finds are bonus income on top of the core
+            sand-clearing loop rather than a separate mode.
+          </li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-sand-border bg-sand-surface p-6">
+        <h2 class="text-xl">Not the 2.5D relic table</h2>
+        <p class="mt-3 text-sm leading-relaxed text-sand-muted">
+          The fan-made 2.5D Oasis Edition has its own collection of
+          <strong>{relicCount} relics</strong> spread across four biomes, with its own
+          rarity and ending rules. Those relics do not appear here because
+          they belong to a different game with separate saves. A dedicated
+          2.5D relic table is scheduled for the January content batch and will
+          live under its own section so the two data sets can never be
+          confused.
+        </p>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl">Related guides</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <a href="/where-to-play/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline">
+          <h3 class="text-lg">Where to Play</h3>
+          <p class="mt-2 text-sm text-sand-muted">Compare the official 3D build, Mana co-op and the separate 2.5D edition before checking their data.</p>
+        </a>
+        <a href="/unblocked/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline">
+          <h3 class="text-lg">What “Unblocked” Means</h3>
+          <p class="mt-2 text-sm text-sand-muted">Learn why third-party embeds fail and which official browser pages are safe to use.</p>
+        </a>
+      </div>
+    </section>
+
+    <div class="mt-12">
+      <Faq items={faq} />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,238 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import VersionBar from "../components/VersionBar.astro";
+import Faq from "../components/Faq.astro";
+import { OFFICIAL } from "../data/site";
+import { FINDS, ORIGINAL_SKILLS } from "../data/original";
+import { OASIS_ENDINGS, OASIS_RELICS, OASIS_TOOLS } from "../data/oasis";
+
+const findCount = FINDS.length;
+const skillCount = ORIGINAL_SKILLS.length;
+const toolCount = OASIS_TOOLS.length;
+const relicCount = OASIS_RELICS.length;
+const endingCount = OASIS_ENDINGS.length;
+
+const faq = [
+  {
+    q: "Is Every Last Grain free to play?",
+    a: "Yes. Both the official 3D demo on Oliver Kuso's itch.io page and the fan-made 2.5D Oasis Edition run in the browser for free, with no download, sign-up or payment required. The full co-op version hosted on Mana is also free to open in a desktop browser.",
+  },
+  {
+    q: "Where can I play the official Every Last Grain game?",
+    a: "The official 3D original is published only on Oliver Kuso's itch.io page. Open the page, click Run game, and the HTML5 build starts in your browser. The developer's Update 12 post states that the game now runs only on that itch.io page, so any other site claiming to run it directly redirects players back to the official page.",
+  },
+  {
+    q: "Why can't I play Every Last Grain directly on this guide site?",
+    a: "This is a guide site, not a game host, and the developer deliberately restricted where the game can run. In Update 12 on November 23, 2026, Oliver Kuso announced that third-party sites could no longer embed the game with their own ads around it; opening the game off itch.io now shows a button that sends players to the official page instead. Linking to the official page is the approach the developer explicitly welcomes for guides.",
+  },
+  {
+    q: "What does “Every Last Grain unblocked” mean?",
+    a: "“Unblocked” is a search habit for finding a browser entry point, not a separate edition of the game. The official 3D original runs on Oliver Kuso's itch.io page, and Update 12 makes third-party embeds show a redirect instead of the game. The unblocked guide explains the legitimate browser entrances and never provides installers, downloads or ways to bypass network policies.",
+  },
+  {
+    q: "What is the 2.5D Oasis Edition?",
+    a: `The 2.5D Oasis Edition is an independently made fan remake inspired by the 3D original. It is a separate game with its own 2.5D world, ${toolCount} tools, four biomes, ${relicCount} relics, ${endingCount} endings and separate browser saves. It is not made by Oliver Kuso, and its data does not apply to the 3D original, which is why this guide keeps the two versions in separate sections.`,
+  },
+  {
+    q: "Is Every Last Grain available on Steam or PS5?",
+    a: "No Steam page, wishlist, PS5 release or other console version for the 3D original had been announced as of December 5, 2026. The developer asks players to follow the itch.io page for release news, while the Mana platform hosts the full 1–4 player co-op version that runs in a desktop browser. This guide will update the answer if an official store page appears.",
+  },
+  {
+    q: "Is there an official Every Last Grain mobile app?",
+    a: "There is no official Every Last Grain mobile app from Oliver Kuso or Peakle Unlimited. The Google Play listings identified by the package names com.wh.every.last and com.tiga.car.race are not official releases, and this guide does not link to either listing. The legitimate mobile route is a browser: the 3D original's official itch.io page is desktop-oriented, while the separate 2.5D Oasis Edition supports touch browsers. The mobile safety page explains how to check packages and avoid unofficial APKs.",
+  },
+  {
+    q: "Does Every Last Grain support co-op or multiplayer?",
+    a: "The itch.io demo is a single-player experience, while the full game on Mana is built as a first-person co-op game for one to four players. On Mana the desert is one shared world, so every hole a player digs stays dug for everyone in the session, and a full clear takes about 60 to 90 minutes according to Mana's official game page.",
+  },
+  {
+    q: `How many buried finds are there in the 3D original?`,
+    a: `The official itch.io page states that the 3D original contains ${findCount} buried finds and that one of them is very special, without naming it. Prices in the research data span from two dollars to a three-thousand-dollar legendary find, and at least one find — a pair of swim trunks — is named in the official Update 2 devlog. The full row-by-row table is maintained on the Finds page and each unverified cell is marked Pending verification rather than guessed.`,
+  },
+  {
+    q: "Are there any redeem codes or working cheats?",
+    a: "Every Last Grain has no code-redemption system, so no legitimate redeem codes exist for it. The developer also closed technical loopholes directly: Update 13 sealed the save file against browser-console edits and Update 14 made the game restore its cash total if an outside change is detected. Pages promising codes or edited saves are not offering real game features.",
+  },
+];
+---
+
+<BaseLayout>
+  <VersionBar edition="both" />
+
+  <div class="mx-auto max-w-6xl px-4 py-10">
+    <!-- Hero -->
+    <section class="max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl">Every Last Grain Guide</h1>
+      <p class="mt-4 text-lg leading-relaxed text-sand-muted">
+        The new owner wants the desert gone — down to <strong>the last grain</strong> —
+        and pays cash by the kilo. You arrive with a spoon. This unofficial
+        guide covers where to actually play, how the two versions differ, and
+        the data behind the dig, with every fact traced to a first-party
+        source.
+      </p>
+    </section>
+
+    <!-- Official entry cards -->
+    <section class="mt-8 grid gap-4 md:grid-cols-3">
+      <a
+        href={OFFICIAL.itch}
+        target="_blank"
+        rel="noopener"
+        class="ext flex flex-col rounded-2xl border border-sand-border bg-sand-surface p-6 no-underline shadow-sm transition-shadow hover:shadow-md"
+      >
+        <span class="edition-label edition-3d w-fit">3D Original</span>
+        <h2 class="mt-3 text-xl">Play on itch.io</h2>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-sand-muted">
+          Oliver Kuso's official free browser build. This is the only place the
+          3D original runs after Update 12 — no download, click Run game and
+          dig.
+        </p>
+        <span class="mt-4 text-sm font-bold text-sand-accentDeep">
+          Open official page
+        </span>
+      </a>
+
+      <a
+        href={OFFICIAL.mana}
+        target="_blank"
+        rel="noopener"
+        class="ext flex flex-col rounded-2xl border border-sand-border bg-sand-surface p-6 no-underline shadow-sm transition-shadow hover:shadow-md"
+      >
+        <span class="edition-label edition-both w-fit">Co-op · 1–4 players</span>
+        <h2 class="mt-3 text-xl">Full game on Mana</h2>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-sand-muted">
+          The desktop-browser co-op version: dig alone or with up to three
+          friends in one shared desert. A full clear takes about 60–90 minutes.
+        </p>
+        <span class="mt-4 text-sm font-bold text-sand-accentDeep">
+          Open Mana page
+        </span>
+      </a>
+
+      <a
+        href={OFFICIAL.oasis}
+        target="_blank"
+        rel="noopener"
+        class="ext flex flex-col rounded-2xl border border-sand-border bg-sand-surface p-6 no-underline shadow-sm transition-shadow hover:shadow-md"
+      >
+        <span class="edition-label edition-25d w-fit">2.5D Fan Remake</span>
+        <h2 class="mt-3 text-xl">Oasis Edition</h2>
+        <p class="mt-2 flex-1 text-sm leading-relaxed text-sand-muted">
+          A separate fan-made 2.5D game: {toolCount} tools, 4 biomes, {relicCount} relics and {endingCount}
+          endings, playable on desktop and mobile browsers with touch controls.
+        </p>
+        <span class="mt-4 text-sm font-bold text-sand-accentDeep">
+          Open Oasis Edition
+        </span>
+      </a>
+    </section>
+
+    <!-- Honesty block: core differentiator -->
+    <section class="mt-10 rounded-2xl border-2 border-sand-accent/40 bg-sand-accentSoft/60 p-6 sm:p-8">
+      <h2 class="text-2xl">Why you can't play directly on this site</h2>
+      <p class="mt-3 leading-relaxed text-sand-ink/90">
+        Other guide sites show a panel titled “Play free in your browser”.
+        That panel stopped working on <strong>November 23, 2026</strong>, when
+        Oliver Kuso released
+        <a href={OFFICIAL.update12} target="_blank" rel="noopener" class="ext">
+          Update 12: The real one lives here
+        </a>. In his own words, copies of the game had appeared on other sites
+        “inside their own page with their own ads around it”, so from that date
+        the game runs only on itch.io and anywhere else shows “a button that
+        brings you straight here”.
+      </p>
+      <p class="mt-3 leading-relaxed text-sand-ink/90">
+        The same post explicitly welcomes guides, videos, streams and fan art —
+        it asks only that guides link to the official page instead of embedding
+        the game. That is exactly what this site does: honest explanations and
+        first-party links, never a broken embed and never an APK.
+      </p>
+    </section>
+
+    <!-- What is the game -->
+    <section class="mt-10 grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl">What is Every Last Grain?</h2>
+        <p class="mt-3 leading-relaxed text-sand-muted">
+          Every Last Grain is a free first-person incremental digging game
+          built in Unity. A new landowner pays you to remove an entire desert,
+          grain by grain. You start with a single spoon, sell sand by weight,
+          and spend the cash on better tools and bigger carriers as the dunes
+          shrink. The public demo area, the Lot Edge, takes about half an hour
+          to clear; the developer's roadmap points to oases, a shipwreck, a
+          pyramid and a sandstorm next.
+        </p>
+        <p class="mt-3 leading-relaxed text-sand-muted">
+          As the sand level drops, buried treasure pokes out of the dunes and
+          deeper digging uncovers bigger finds — the official page promises
+          {findCount} finds, “one of them very special”. The game is best with a mouse
+          and keyboard in fullscreen.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-sand-border bg-sand-surface p-6">
+        <h2 class="text-xl">Two games, two data sets</h2>
+        <div class="mt-4 space-y-4 text-sm">
+          <div class="rounded-xl bg-sand-card p-4">
+            <span class="edition-label edition-3d">3D Original</span>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sand-muted">
+              <li>Made by Oliver Kuso, hosted on itch.io</li>
+              <li>{findCount} buried finds, from $2 to a $3,000 legendary</li>
+              <li>{skillCount} skills, including Treasure Sense (free at 25% Lot Edge clear since Update 19)</li>
+              <li>Single-player demo; full co-op version on Mana</li>
+            </ul>
+          </div>
+          <div class="rounded-xl bg-sand-card p-4">
+            <span class="edition-label edition-25d">2.5D Oasis Edition</span>
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sand-muted">
+              <li>Independent fan remake by Bearden Ricky, separate saves</li>
+              <li>{toolCount} tools, from a free teaspoon to the $210,000 Glass Singularity Beam</li>
+              <li>{relicCount} relics, 4 biomes, 4 helper drones and {endingCount} endings</li>
+              <li>Runs on desktop and mobile touch browsers</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live guide cards -->
+    <section class="mt-10">
+      <h2 class="text-2xl">Guides live now</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="/where-to-play/" class="block rounded-2xl border border-sand-border bg-sand-surface p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
+          <h3 class="text-lg">Where to Play</h3>
+          <p class="mt-2 text-sm text-sand-muted">
+            Every legitimate entry point, the Update 12 embed timeline and the
+            platform status table for browser, mobile, Steam and consoles.
+          </p>
+        </a>
+        <a href="/finds/" class="block rounded-2xl border border-sand-border bg-sand-surface p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
+          <h3 class="text-lg">All {findCount} Finds</h3>
+          <p class="mt-2 text-sm text-sand-muted">
+            The 3D original's buried-finds table with prices and rarity.
+            Unverified cells stay marked Pending verification until confirmed
+            in the official build.
+          </p>
+        </a>
+        <a href="/mobile/" class="block rounded-2xl border border-sand-border bg-sand-surface p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
+          <h3 class="text-lg">Mobile App Safety</h3>
+          <p class="mt-2 text-sm text-sand-muted">
+            There is no official mobile app. Check the two unofficial package
+            names and use only the legitimate browser entrances.
+          </p>
+        </a>
+        <a href="/unblocked/" class="block rounded-2xl border border-sand-border bg-sand-surface p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
+          <h3 class="text-lg">What “Unblocked” Means</h3>
+          <p class="mt-2 text-sm text-sand-muted">
+            A plain-language explanation of the search term, Update 12 and safe
+            official access — without downloads or bypass instructions.
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <div class="mt-12">
+      <Faq items={faq} />
+    </div>
+  </div>
+</BaseLayout>

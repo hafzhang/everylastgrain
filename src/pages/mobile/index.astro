@@ -1,0 +1,277 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import VersionBar from "../../components/VersionBar.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import Faq from "../../components/Faq.astro";
+import { OFFICIAL, SITE } from "../../data/site";
+
+const title = "Every Last Grain Mobile: No Official App or APK";
+const description =
+  "Every Last Grain has no official Android or iOS app. Check the two unofficial Google Play packages and find legitimate browser play without APKs or downloads.";
+const modifiedTime = "2026-12-06";
+
+const faq = [
+  {
+    q: "Is there an official Every Last Grain app for Android or iOS?",
+    a: "There is no official Every Last Grain app for Android or iOS, because Oliver Kuso publishes the 3D original as a free browser game on itch.io and no official channel has announced a packaged mobile build, an App Store listing or a Google Play listing.",
+  },
+  {
+    q: "What are the two Google Play apps that use the same name?",
+    a: "The two same-name listings use the package names com.wh.every.last and com.tiga.car.race, and neither is published by Oliver Kuso or Peakle Unlimited. The first belongs to the developer account WIN HOME (SMC-PRIVATE) LIMITED, which states an address at Nazak Plaza, Islamabad, Pakistan and also lists Sheru Bhai: Gangster Sim, Fire Survival Battle Royale and Win Home Service Atlas.",
+  },
+  {
+    q: "Can I play the real Every Last Grain on a phone?",
+    a: "You can reach the real game on a phone only through a browser. The official 3D build on itch.io is designed around mouse and keyboard and the developer recommends desktop fullscreen, so its page can be opened on a phone but official touch support is not promised. The separate 2.5D Oasis Edition officially supports touch and runs in mobile browsers.",
+  },
+  {
+    q: "Is a mobile APK, mod APK or free download ever an official release?",
+    a: "No mobile APK, mod APK, “free download” archive or iOS build is an official release of Every Last Grain. The game has never been distributed as an installable file by its developer, and the browser version is the only format that receives official fixes and save-protection updates.",
+  },
+  {
+    q: "How risky is installing an Every Last Grain APK from an unknown page?",
+    a: "Installing an Every Last Grain APK from an unknown page is risky because the file comes from someone with no connection to the developer, cannot be verified against an official signature, and may contain unrelated software, broad device permissions or advertising code. A copied icon and name prove nothing about what the package actually runs.",
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  modifiedTime={modifiedTime}
+>
+  <VersionBar edition="both" />
+
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "Mobile App Status" },
+      ]}
+    />
+
+    <h1 class="mt-4 text-3xl sm:text-4xl">No official Every Last Grain mobile app</h1>
+    <p class="mt-4 text-lg leading-relaxed text-sand-muted">
+      Every Last Grain has no official mobile app. There is no Android package and
+      no iOS build published by Oliver Kuso or Peakle Unlimited, and no Google Play
+      or App Store listing that belongs to the game. The real game is a browser
+      game: the 3D original runs on the official itch.io page, and the separately
+      made 2.5D Oasis Edition runs in desktop and mobile browsers. This is a status
+      page, not a download page — it contains no APK links and no installation
+      steps.
+    </p>
+
+    <!-- The two store lookalikes -->
+    <section class="mt-10">
+      <h2 class="text-2xl">The two same-name Google Play listings</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        A store search for the name turns up two apps. Neither is an official
+        release, neither is published by the game's developer, and neither is
+        linked from this page: no store links and no icons appear here, because a
+        link would suggest an association that does not exist. The package names
+        are printed as plain code only so that you can identify the listing you are
+        looking at.
+      </p>
+      <div class="mt-4 space-y-3">
+        <div class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <p class="font-bold">
+            Package
+            <code class="rounded bg-sand-card px-1.5 py-0.5 font-mono text-sm">
+              com.wh.every.last
+            </code>
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+            This listing sits under the developer account WIN HOME (SMC-PRIVATE)
+            LIMITED, with a stated address at Nazak Plaza, Islamabad, Pakistan. The
+            same account also publishes Sheru Bhai: Gangster Sim, Fire Survival
+            Battle Royale and Win Home Service Atlas. An account carrying a mixed
+            shelf of unrelated titles is a sign of bulk shell publishing rather than
+            a studio that built one game, which is exactly how same-name copies
+            appear and fill store search results.
+          </p>
+        </div>
+        <div class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <p class="font-bold">
+            Package
+            <code class="rounded bg-sand-card px-1.5 py-0.5 font-mono text-sm">
+              com.tiga.car.race
+            </code>
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+            The second listing uses a package name that does not describe desert
+            digging at all. It has no publishing relationship with Oliver Kuso or
+            Peakle Unlimited, and no official page mentions it. Two different
+            packages sharing one display name is ordinary on a store where names are
+            not unique, and it is not evidence that either of them is the game.
+          </p>
+        </div>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-sand-muted">
+        Checked {SITE.checkedDate}. If the name you see on a store page does not
+        match the official browser game, it is a different product.
+      </p>
+    </section>
+
+    <!-- Legitimate mobile routes -->
+    <section class="mt-10">
+      <h2 class="text-2xl">The only legitimate ways to play on a phone</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        A phone can open the real game in a browser, and that is the entire list of
+        legitimate mobile routes. Neither route requires an install, an account, a
+        payment or a single device permission, and neither one hides behind a
+        download page.
+      </p>
+      <ul class="mt-4 space-y-3">
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <p class="font-bold">The 3D original on the official itch.io page</p>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+            Open
+            <a class="ext" href={OFFICIAL.itch} target="_blank" rel="noopener">
+              the official Every Last Grain itch.io page
+            </a>
+            in your phone's browser and press <strong>Run game</strong>. Be aware of
+            what you are getting: the build is designed for mouse and keyboard and
+            the developer recommends fullscreen on a computer, so touch controls are
+            not a promised feature. It may run, but nobody official has committed to
+            a comfortable touch experience, and this guide will not pretend
+            otherwise.
+          </p>
+        </li>
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <p class="font-bold">The 2.5D Oasis Edition on its own site</p>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+            The
+            <a class="ext" href={OFFICIAL.oasis} target="_blank" rel="noopener">
+              2.5D Oasis Edition
+            </a>
+            is the fan remake that officially supports touch and is built to run in
+            desktop and mobile browsers. It is a separate game with its own world,
+            tools, relics, biomes, endings and saves, so nothing you do there carries
+            into the 3D original. Treat it as the phone-friendly companion rather
+            than a mobile port of the itch.io build.
+          </p>
+        </li>
+      </ul>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        Both routes are free browser sessions. Neither has an app to install, and
+        neither asks you to sideload a file.
+      </p>
+    </section>
+
+    <!-- Search terms decoded -->
+    <section class="mt-10">
+      <h2 class="text-2xl">Search terms, decoded</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        The phrases below appear next to the game name in search results and video
+        descriptions. None of them corresponds to an official product, and each one
+        is worth reading literally before you trust it.
+      </p>
+      <div class="table-wrap mt-4">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Term</th>
+              <th>What it would have to be</th>
+              <th>Official status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">mobile apk</td>
+              <td>An installable Android package file</td>
+              <td>
+                No official APK exists; the game runs in the browser and is never
+                handed out as an Android file.
+              </td>
+            </tr>
+            <tr>
+              <td class="font-semibold">mod apk</td>
+              <td>
+                A repacked Android package with altered data, usually unlimited cash
+                or unlocked tools
+              </td>
+              <td>
+                No official mod exists; altered packages are never supported and
+                their saves cannot match the official game.
+              </td>
+            </tr>
+            <tr>
+              <td class="font-semibold">free download</td>
+              <td>An installer or archive offered as a file</td>
+              <td>
+                The game is free to play in a browser; no official installer or
+                archive is published anywhere.
+              </td>
+            </tr>
+            <tr>
+              <td class="font-semibold">ios</td>
+              <td>An App Store build for iPhone and iPad</td>
+              <td>
+                No iOS build has been announced by the developer or by the fan remake.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Risk section -->
+    <section class="mt-10">
+      <h2 class="text-2xl">Why an unknown install package is a risk</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        A file can wear the game's name and icon without containing the game.
+        Installing one hands control of the result to whoever repacked it, and a
+        download page built around a search keyword has every incentive to bundle
+        something extra. The specific problems worth knowing are these:
+      </p>
+      <ul class="mt-4 list-disc space-y-2 pl-6 leading-relaxed text-sand-muted">
+        <li>
+          <strong>No verifiable publisher.</strong> A package found on a download
+          page has no signature you can match to Oliver Kuso, so there is no
+          official way to confirm that it is the game at all.
+        </li>
+        <li>
+          <strong>No update path.</strong> Official fixes, including the
+          save-protection changes shipped in later updates, reach the browser build
+          only; a packaged copy stays frozen at whatever state it was repacked from.
+        </li>
+        <li>
+          <strong>Unnecessary permissions.</strong> A repackaged package can request
+          access to contacts, files, messages or device settings that a browser game
+          would never need.
+        </li>
+        <li>
+          <strong>Hidden extras.</strong> Installer pages often add advertising code,
+          extra apps or subscription prompts that have nothing to do with the game.
+        </li>
+        <li>
+          <strong>False reassurance.</strong> A working icon, a handful of positive
+          reviews and a download counter prove nothing, because names and icons are
+          trivial to copy.
+        </li>
+      </ul>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        The practical conclusion is simple. If a page offers an Every Last Grain
+        installer, the page is not official. The developer has never published one,
+        and this guide will never publish, mirror or link one.
+      </p>
+    </section>
+
+    <!-- Where to go next -->
+    <section class="mt-10 rounded-2xl border border-sand-border bg-sand-card p-5">
+      <h2 class="text-xl">Where to go next</h2>
+      <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+        The full platform matrix, including desktop and console status, is on
+        <a href="/where-to-play/">Where to Play</a>. The 3D original's buried-finds
+        reference is on <a href="/finds/">the 3D Finds guide</a>. If you arrived from a
+        search for an “unblocked” copy, the definition page explains
+        <a href="/unblocked/">what that word does and does not mean here</a>. You
+        can always start again from the <a href="/">guide home</a>.
+      </p>
+    </section>
+
+    <div class="mt-12">
+      <Faq items={faq} />
+    </div>
+  </div>
+</BaseLayout>

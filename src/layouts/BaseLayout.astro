@@ -1,0 +1,97 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../data/site";
+import { FINDS } from "../data/original";
+
+export interface Props {
+  title?: string;
+  description?: string;
+  jsonLd?: Record<string, any> | Record<string, any>[];
+  noindex?: boolean;
+  ogType?: "website" | "article";
+  modifiedTime?: string;
+}
+
+const {
+  title = `Every Last Grain Guide — Where to Play, ${FINDS.length} Finds & Honest Answers`,
+  description = `Unofficial Every Last Grain guide: where to play the official itch.io build, Mana co-op, the 2.5D Oasis Edition, all ${FINDS.length} finds and why third-party embeds stopped working.`,
+  jsonLd = [],
+  noindex = false,
+  ogType = "website",
+  modifiedTime,
+} = Astro.props;
+
+const canonical = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : undefined;
+const siteUrl = Astro.site?.toString();
+
+const pageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  description,
+  url: canonical,
+  ...(modifiedTime ? { dateModified: modifiedTime } : {}),
+  inLanguage: "en",
+  isPartOf: {
+    "@type": "WebSite",
+    name: SITE.name,
+    url: siteUrl,
+  },
+};
+
+const blocks = [
+  pageJsonLd,
+  ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]),
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={noindex
+        ? "noindex, nofollow"
+        : "index, follow, max-image-preview:large"}
+    />
+    <meta name="theme-color" content="#2a2118" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={SITE.name} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {
+      ogType === "article" && modifiedTime && (
+        <meta property="article:modified_time" content={modifiedTime} />
+      )
+    }
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {
+      blocks.map((block) => (
+        <script type="application/ld+json" set:html={JSON.stringify(block)} />
+      ))
+    }
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
