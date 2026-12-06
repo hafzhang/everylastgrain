@@ -12,7 +12,7 @@ export const SITE = {
   latestUpdateDate: "December 4, 2026",
   shareImage: "/images/every-last-grain-guide-og.png",
   editorialTeam: "Every Last Grain Guide editorial team",
-  correctionsEmail: "zhanghaf60@gmail.com",
+  correctionsEmail: "hafzhang@qq.com",
 } as const;
 
 export const OFFICIAL = {
