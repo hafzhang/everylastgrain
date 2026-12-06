@@ -1,0 +1,60 @@
+---
+import { OFFICIAL } from "../data/site";
+
+interface Props {
+  heading?: string;
+}
+
+const { heading = "Official itch.io screenshots" } = Astro.props;
+
+const images = [
+  {
+    src: "/images/official/itch-03.png",
+    alt: "Official three-panel gameplay image explaining Dig, Find and Upgrade",
+    caption: "The core loop: dig sand, uncover finds and upgrade tools.",
+    width: 640,
+    height: 314,
+  },
+  {
+    src: "/images/official/itch-05.png",
+    alt: "Official Finds artwork showing seven revealed objects and one question mark",
+    caption: "Seven visible Finds and one unrevealed slot; names are not inferred from artwork alone.",
+    width: 640,
+    height: 324,
+  },
+  {
+    src: "/images/official/itch-08.png",
+    alt: "Official keyboard and mouse controls for Every Last Grain",
+    caption: "The developer's published keyboard and mouse control reference.",
+    width: 640,
+    height: 272,
+  },
+];
+---
+
+<section class="mt-10" aria-label={heading}>
+  <h2 class="text-2xl">{heading}</h2>
+  <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {
+      images.map((image) => (
+        <figure class="overflow-hidden rounded-xl border border-sand-border bg-sand-surface">
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full"
+          />
+          <figcaption class="p-4 text-xs leading-relaxed text-sand-muted">
+            {image.caption}
+            <a class="ext mt-2 block" href={OFFICIAL.itch} target="_blank" rel="noopener">
+              Source: Oliver Kuso's official itch.io page
+            </a>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>

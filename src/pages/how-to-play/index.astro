@@ -1,0 +1,192 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import VersionBar from "../../components/VersionBar.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import OfficialMedia from "../../components/OfficialMedia.astro";
+import Faq from "../../components/Faq.astro";
+import { OFFICIAL, SITE } from "../../data/site";
+import { DEVLOGS } from "../../data/updates";
+
+const title = "How to Play Every Last Grain: Controls & Beginner Guide";
+const description =
+  "Learn Every Last Grain controls, first digging and upgrade steps, Treasure Sense, sandstorms, and how to finish the Lot Edge using official sources.";
+
+const update24 = DEVLOGS.find((entry) => entry.update === "Update 24")!;
+const update19 = DEVLOGS.find((entry) => entry.update === "Update 19")!;
+const update11 = DEVLOGS.find((entry) => entry.update === "Update 11")!;
+const update8 = DEVLOGS.find((entry) => entry.update === "Update 8")!;
+const update7 = DEVLOGS.find((entry) => entry.update === "Update 7")!;
+
+const controls = [
+  { input: "W / A / S / D", action: "Move" },
+  { input: "Mouse", action: "Look around" },
+  { input: "Hold left mouse button or E", action: "Dig" },
+  { input: "Shift", action: "Sprint" },
+  { input: "E", action: "Use / interact" },
+  { input: "Q", action: "Sandstorm" },
+  { input: "J", action: "Journal" },
+  { input: "Esc", action: "Menu" },
+];
+
+const faq = [
+  {
+    q: "How do I start Every Last Grain?",
+    a: "Open Oliver Kuso's official itch.io page in a desktop browser and click Run game. Use WASD to move, the mouse to look, and hold the left mouse button or E to dig. No download or account is required.",
+  },
+  {
+    q: "What is the difference between tools and Bags & Tanks?",
+    a: "Update 24 clarifies that better tools increase digging speed, while the Bags & Tanks upgrade line increases how much sand you can carry. Buying only a faster tool does not increase carrier capacity.",
+  },
+  {
+    q: "How do I unlock Treasure Sense?",
+    a: "Since Update 19, Treasure Sense becomes free after you clear 25 percent of the Lot Edge. Players who bought it before that update received their skill point back, so older advice that tells every new player to buy it is outdated.",
+  },
+  {
+    q: "Why is the Lot Edge not complete at 99.5 percent?",
+    a: "Update 11 removed automatic completion at 99.5 percent. An area now completes only when every visible pile is gone, so use the on-screen progress and clear the final pile yourself.",
+  },
+  {
+    q: "When can I call a sandstorm?",
+    a: "Update 7 says players can call a sandstorm after clearing the Lot Edge, with a confirmation step to prevent an accidental refill. The official control image lists Q for Sandstorm. Update 8 increases replay XP per kilogram from x1.5 in round two up to x3.",
+  },
+  {
+    q: "Do these controls also apply to Mana co-op and Oasis Edition?",
+    a: "The control table is specifically from Oliver Kuso's official 3D itch.io game. Mana co-op and the fan-made 2.5D Oasis Edition are separate versions with their own interfaces, so their controls and progress should not be assumed to match this table.",
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedTime="2026-12-06"
+  modifiedTime="2026-12-05"
+>
+  <VersionBar edition="3d" />
+
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "How to Play" },
+      ]}
+    />
+
+    <h1 class="mt-4 text-3xl sm:text-4xl">How to Play Every Last Grain</h1>
+    <p class="mt-4 text-lg leading-relaxed text-sand-muted">
+      Start with a spoon, dig and sell sand, uncover buried finds, and upgrade until
+      the Lot Edge is clear. This beginner guide covers <strong>Oliver Kuso's official
+      3D itch.io game</strong>, using its published control image and devlogs checked
+      on {SITE.checkedDate}. Mana co-op and the 2.5D Oasis Edition are not mixed into
+      these instructions.
+    </p>
+
+    <section class="mt-8 rounded-2xl border-2 border-sand-accent/40 bg-sand-accentSoft/60 p-6">
+      <h2 class="text-2xl">Start playing in two steps</h2>
+      <ol class="mt-4 list-decimal space-y-2 pl-6 leading-relaxed text-sand-ink/90">
+        <li>Open the <a class="ext" href={OFFICIAL.itch} target="_blank" rel="noopener">official Every Last Grain itch.io page</a> on a computer with a mouse and keyboard.</li>
+        <li>Click <strong>Run game</strong>. The free HTML5 demo starts in your browser; the developer recommends fullscreen.</li>
+      </ol>
+      <p class="mt-3 text-sm leading-relaxed text-sand-muted">
+        This guide links to the official game rather than embedding it. There is no
+        installer, APK, redeem code or account requirement.
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl">Official keyboard and mouse controls</h2>
+      <div class="table-wrap mt-4">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Input</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {controls.map((control) => (
+              <tr>
+                <td class="font-semibold"><kbd class="rounded bg-sand-card px-2 py-1 font-mono text-sm">{control.input}</kbd></td>
+                <td>{control.action}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-sand-muted">
+        The current official control image lists <strong>Esc</strong> for the menu.
+        Earlier Update 2 and Update 7 posts refer to <strong>P</strong>; follow the
+        labels in your current build if both bindings are available.
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl">Your first clear: a practical route</h2>
+      <ol class="mt-4 space-y-4">
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">1. Learn the dig–sell–upgrade loop</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">Hold left mouse or E to scoop sand. The official gameplay image describes selling it by the kilo, then spending the proceeds on upgrades. Watch for objects uncovered as you remove sand.</p>
+        </li>
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">2. Upgrade the actual bottleneck</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">Choose tools when you want to dig faster and Bags &amp; Tanks when you need more carrying capacity. Update 24 explicitly separates those roles, so a new tool alone will not make your carrier larger.</p>
+        </li>
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">3. Reach 25% for Treasure Sense</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">Keep clearing the Lot Edge. Treasure Sense becomes free at 25% clearance after Update 19 and helps with buried finds; you do not need to follow older advice to buy it first.</p>
+        </li>
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">4. Remove the last visible pile</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">Do not stop at 99.5%. Since Update 11, the area completes only when every visible pile has been removed. Check the fence line and remaining piles rather than waiting for automatic completion.</p>
+        </li>
+      </ol>
+    </section>
+
+    <OfficialMedia heading="Official controls and gameplay reference" />
+
+    <section class="mt-10">
+      <h2 class="text-2xl">What the latest updates change for beginners</h2>
+      <div class="mt-4 space-y-3">
+        <article class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">Tools are speed; Bags &amp; Tanks are capacity</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">{update24.summary} <a class="ext" href={update24.url} target="_blank" rel="noopener">Read Update 24</a>.</p>
+        </article>
+        <article class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">Treasure Sense is free at 25% Lot Edge clearance</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">{update19.summary} <a class="ext" href={update19.url} target="_blank" rel="noopener">Read Update 19</a>.</p>
+        </article>
+        <article class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">The final pile is yours to clear</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">{update11.summary} <a class="ext" href={update11.url} target="_blank" rel="noopener">Read Update 11</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl">Sandstorms and replays</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        After clearing the Lot Edge, <a class="ext" href={update7.url} target="_blank" rel="noopener">Update 7</a>
+        allows you to call a sandstorm from the menu, with confirmation before the
+        desert refills. The official control image also labels Q for Sandstorm.
+        <a class="ext" href={update8.url} target="_blank" rel="noopener">Update 8</a>
+        increased replay XP per kilogram: round two pays x1.5 and the multiplier
+        climbs as far as x3. This is a replay multiplier, not a redeem code or cheat.
+      </p>
+    </section>
+
+    <section class="mt-10 rounded-2xl border border-sand-border bg-sand-card p-5">
+      <h2 class="text-xl">Playing with other people?</h2>
+      <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+        The itch.io build is the single-player demo. The full Mana version supports
+        one to four players in a shared desert, while the Oasis Edition is a separate
+        fan remake. Compare them on <a href="/where-to-play/">Where to Play</a>, then
+        use the <a href="/finds/">3D Finds guide</a> for item verification.
+      </p>
+    </section>
+
+    <div class="mt-12">
+      <Faq items={faq} />
+    </div>
+  </div>
+</BaseLayout>

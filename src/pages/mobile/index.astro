@@ -3,12 +3,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import VersionBar from "../../components/VersionBar.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Faq from "../../components/Faq.astro";
+import OfficialMedia from "../../components/OfficialMedia.astro";
 import { OFFICIAL, SITE } from "../../data/site";
 
 const title = "Every Last Grain Mobile: No Official App or APK";
 const description =
   "Every Last Grain has no official Android or iOS app. Check the two unofficial Google Play packages and find legitimate browser play without APKs or downloads.";
-const modifiedTime = "2026-12-06";
+const modifiedTime = "2026-12-05";
 
 const faq = [
   {
@@ -38,6 +39,7 @@ const faq = [
   title={title}
   description={description}
   ogType="article"
+  publishedTime="2026-12-06"
   modifiedTime={modifiedTime}
 >
   <VersionBar edition="both" />
@@ -256,6 +258,8 @@ const faq = [
         and this guide will never publish, mirror or link one.
       </p>
     </section>
+
+    <OfficialMedia heading="What the official 3D game publishes" />
 
     <!-- Where to go next -->
     <section class="mt-10 rounded-2xl border border-sand-border bg-sand-card p-5">

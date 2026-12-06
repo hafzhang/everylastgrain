@@ -2,7 +2,16 @@ import type { APIRoute } from "astro";
 
 // Only pages that actually exist are listed. Future January pages get added
 // here when they go live — never pre-declare URLs that 404.
-const STATIC_PATHS = ["/", "/where-to-play/", "/finds/", "/mobile/", "/unblocked/"];
+const STATIC_PATHS = [
+  "/",
+  "/about/",
+  "/how-to-play/",
+  "/where-to-play/",
+  "/steam/",
+  "/finds/",
+  "/mobile/",
+  "/unblocked/",
+];
 
 export const GET: APIRoute = ({ site }) => {
   const base = (

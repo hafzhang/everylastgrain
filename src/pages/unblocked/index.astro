@@ -3,12 +3,13 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import VersionBar from "../../components/VersionBar.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Faq from "../../components/Faq.astro";
+import OfficialMedia from "../../components/OfficialMedia.astro";
 import { OFFICIAL, SITE } from "../../data/site";
 
 const title = "Every Last Grain Unblocked: Official Browser Access";
 const description =
   "Every Last Grain unblocked is a search term, not a separate version. Find official browser access, Update 12 embed changes, and APK safety guidance.";
-const modifiedTime = "2026-12-06";
+const modifiedTime = "2026-12-05";
 
 const faq = [
   {
@@ -38,6 +39,7 @@ const faq = [
   title={title}
   description={description}
   ogType="article"
+  publishedTime="2026-12-06"
   modifiedTime={modifiedTime}
 >
   <VersionBar edition="both" />
@@ -227,6 +229,8 @@ const faq = [
         </li>
       </ul>
     </section>
+
+    <OfficialMedia heading="Official game reference images" />
 
     <!-- Internal links -->
     <section class="mt-10 rounded-2xl border border-sand-border bg-sand-card p-5">

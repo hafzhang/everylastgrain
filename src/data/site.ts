@@ -10,6 +10,9 @@ export const SITE = {
   checkedDate: "December 5, 2026",
   latestUpdate: "Update 24",
   latestUpdateDate: "December 4, 2026",
+  shareImage: "/images/every-last-grain-guide-og.png",
+  editorialTeam: "Every Last Grain Guide editorial team",
+  correctionsEmail: "corrections@everylastgrain.guide",
 } as const;
 
 export const OFFICIAL = {
@@ -24,6 +27,26 @@ export const OFFICIAL = {
   // NOTE: the product plan assumed an itch.io page; the maker's own
   // announcement (dev.to, Nov 25) points here instead. Re-verify in January.
   oasis: "https://everylastgraingame.com/",
+} as const;
+
+export const VIDEO_GAME = {
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  name: "Every Last Grain",
+  url: OFFICIAL.itch,
+  description:
+    "A free first-person incremental digging game by Oliver Kuso, playable in a desktop browser on itch.io.",
+  author: {
+    "@type": "Person",
+    name: "Oliver Kuso",
+  },
+  gamePlatform: ["Web browser", "PC"],
+  applicationCategory: "Game",
+  genre: "Incremental game",
+  isAccessibleForFree: true,
+  inLanguage: "en",
+  image: `${SITE.domain}${SITE.shareImage}`,
+  sameAs: [OFFICIAL.itch],
 } as const;
 
 export type Edition = "3d" | "25d" | "both";

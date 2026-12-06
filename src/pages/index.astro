@@ -2,7 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import VersionBar from "../components/VersionBar.astro";
 import Faq from "../components/Faq.astro";
-import { OFFICIAL } from "../data/site";
+import OfficialMedia from "../components/OfficialMedia.astro";
+import { OFFICIAL, VIDEO_GAME } from "../data/site";
 import { FINDS, ORIGINAL_SKILLS } from "../data/original";
 import { OASIS_ENDINGS, OASIS_RELICS, OASIS_TOOLS } from "../data/oasis";
 
@@ -56,7 +57,7 @@ const faq = [
 ];
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={VIDEO_GAME} modifiedTime="2026-12-05">
   <VersionBar edition="both" />
 
   <div class="mx-auto max-w-6xl px-4 py-10">
@@ -194,15 +195,24 @@ const faq = [
       </div>
     </section>
 
+    <OfficialMedia />
+
     <!-- Live guide cards -->
     <section class="mt-10">
       <h2 class="text-2xl">Guides live now</h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <a href="/where-to-play/" class="block rounded-2xl border border-sand-border bg-sand-surface p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
           <h3 class="text-lg">Where to Play</h3>
           <p class="mt-2 text-sm text-sand-muted">
             Every legitimate entry point, the Update 12 embed timeline and the
             platform status table for browser, mobile, Steam and consoles.
+          </p>
+        </a>
+        <a href="/how-to-play/" class="block rounded-2xl border border-sand-border bg-sand-surface p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
+          <h3 class="text-lg">How to Play</h3>
+          <p class="mt-2 text-sm text-sand-muted">
+            Official keyboard and mouse controls, a practical first-clear route,
+            upgrade roles, Treasure Sense and sandstorm replays.
           </p>
         </a>
         <a href="/finds/" class="block rounded-2xl border border-sand-border bg-sand-surface p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
@@ -225,6 +235,13 @@ const faq = [
           <p class="mt-2 text-sm text-sand-muted">
             A plain-language explanation of the search term, Update 12 and safe
             official access — without downloads or bypass instructions.
+          </p>
+        </a>
+        <a href="/steam/" class="block rounded-2xl border border-sand-border bg-sand-surface p-5 no-underline shadow-sm transition-shadow hover:shadow-md">
+          <h3 class="text-lg">Steam Status</h3>
+          <p class="mt-2 text-sm text-sand-muted">
+            No official store page was found in the checked sources. See what
+            remains Pending verification and what you can play now.
           </p>
         </a>
       </div>

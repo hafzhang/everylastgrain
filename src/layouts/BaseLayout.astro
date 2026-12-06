@@ -12,21 +12,27 @@ export interface Props {
   noindex?: boolean;
   ogType?: "website" | "article";
   modifiedTime?: string;
+  publishedTime?: string;
 }
 
 const {
-  title = `Every Last Grain Guide — Where to Play, ${FINDS.length} Finds & Honest Answers`,
-  description = `Unofficial Every Last Grain guide: where to play the official itch.io build, Mana co-op, the 2.5D Oasis Edition, all ${FINDS.length} finds and why third-party embeds stopped working.`,
+  title = "Every Last Grain Guide: Play, Controls & Finds",
+  description = `Play Every Last Grain through official browser links, learn the controls, and check all ${FINDS.length} finds in an unofficial guide built on verified facts.`,
   jsonLd = [],
   noindex = false,
   ogType = "website",
   modifiedTime,
+  publishedTime,
 } = Astro.props;
 
 const canonical = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : undefined;
 const siteUrl = Astro.site?.toString();
+const socialImage = new URL(
+  SITE.shareImage,
+  Astro.site || SITE.domain,
+).toString();
 
 const pageJsonLd = {
   "@context": "https://schema.org",
@@ -43,8 +49,39 @@ const pageJsonLd = {
   },
 };
 
+const articleJsonLd = publishedTime
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: title,
+      description,
+      url: canonical,
+      image: {
+        "@type": "ImageObject",
+        url: socialImage,
+        width: 1200,
+        height: 630,
+      },
+      datePublished: publishedTime,
+      dateModified: modifiedTime || publishedTime,
+      inLanguage: "en",
+      author: {
+        "@type": "Organization",
+        name: SITE.editorialTeam,
+        url: SITE.domain,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: SITE.name,
+        url: SITE.domain,
+      },
+      mainEntityOfPage: canonical,
+    }
+  : undefined;
+
 const blocks = [
   pageJsonLd,
+  ...(articleJsonLd ? [articleJsonLd] : []),
   ...(Array.isArray(jsonLd) ? jsonLd : [jsonLd]),
 ];
 ---
@@ -72,15 +109,35 @@ const blocks = [
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={SITE.name} />
     {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Every Last Grain Guide with official Dig, Find and Upgrade gameplay artwork"
+    />
     {
-      ogType === "article" && modifiedTime && (
-        <meta property="article:modified_time" content={modifiedTime} />
+      ogType === "article" && publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )
+    }
+    {
+      ogType === "article" && (modifiedTime || publishedTime) && (
+        <meta
+          property="article:modified_time"
+          content={modifiedTime || publishedTime}
+        />
       )
     }
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta
+      name="twitter:image:alt"
+      content="Every Last Grain Guide with official Dig, Find and Upgrade gameplay artwork"
+    />
     {
       blocks.map((block) => (
         <script type="application/ld+json" set:html={JSON.stringify(block)} />

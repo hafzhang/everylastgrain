@@ -3,7 +3,8 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import VersionBar from "../../components/VersionBar.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Faq from "../../components/Faq.astro";
-import { OFFICIAL, SITE } from "../../data/site";
+import OfficialMedia from "../../components/OfficialMedia.astro";
+import { OFFICIAL, SITE, VIDEO_GAME } from "../../data/site";
 import { OASIS_ENDINGS, OASIS_RELICS, OASIS_TOOLS } from "../../data/oasis";
 
 const toolCount = OASIS_TOOLS.length;
@@ -43,7 +44,14 @@ const faq = [
 ];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={VIDEO_GAME}
+  ogType="article"
+  publishedTime="2026-12-05"
+  modifiedTime="2026-12-05"
+>
   <VersionBar edition="both" />
 
   <div class="mx-auto max-w-4xl px-4 py-8">
@@ -214,7 +222,7 @@ const faq = [
             </tr>
             <tr>
               <td class="font-semibold">Steam</td>
-              <td colspan="3">No Steam page or wishlist announced by any official channel as of {SITE.checkedDate}</td>
+              <td colspan="3">No Steam page or wishlist announced by any official channel as of {SITE.checkedDate}. <a href="/steam/">Read the full Steam status check</a>.</td>
             </tr>
             <tr>
               <td class="font-semibold">PS5, Xbox or Switch</td>
@@ -228,6 +236,8 @@ const faq = [
         </table>
       </div>
     </section>
+
+    <OfficialMedia />
 
     <section class="mt-10 rounded-2xl border-2 border-sand-accent/40 bg-sand-accentSoft/60 p-6">
       <h2 class="text-2xl">No official mobile app</h2>
@@ -243,7 +253,15 @@ const faq = [
 
     <section class="mt-10">
       <h2 class="text-2xl">Related guides</h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="/how-to-play/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline">
+          <h3 class="text-lg">How to Play</h3>
+          <p class="mt-2 text-sm text-sand-muted">Open the official build and learn its controls and beginner route.</p>
+        </a>
+        <a href="/steam/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline">
+          <h3 class="text-lg">Steam Status</h3>
+          <p class="mt-2 text-sm text-sand-muted">Check what is—and is not—confirmed about a possible Steam release.</p>
+        </a>
         <a href="/finds/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline">
           <h3 class="text-lg">3D Original Finds</h3>
           <p class="mt-2 text-sm text-sand-muted">Open the row-by-row buried-finds table for the official 3D game.</p>

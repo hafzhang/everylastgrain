@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import VersionBar from "../../components/VersionBar.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import OfficialMedia from "../../components/OfficialMedia.astro";
+import Faq from "../../components/Faq.astro";
+import { OFFICIAL, SITE } from "../../data/site";
+
+const title = "Every Last Grain Steam: Release Status & How to Play";
+const description =
+  "Is Every Last Grain on Steam? Check the verified store status, unconfirmed release claims, and the official browser versions you can play now.";
+
+const faq = [
+  {
+    q: "Is Every Last Grain on Steam?",
+    a: `No official Every Last Grain Steam store page was found in Oliver Kuso's official itch.io page or devlogs checked on ${SITE.checkedDate}. That means there is no verified official store URL to link, not that a future release has been ruled out.`,
+  },
+  {
+    q: "Has a Steam release date been confirmed?",
+    a: "No Steam release date has been confirmed by a first-party source used by this guide. Third-party claims about approval or an upcoming launch remain Pending verification until the developer or an official store page confirms them.",
+  },
+  {
+    q: "Can I wishlist Every Last Grain on Steam?",
+    a: "There is no verified official Steam page on which to wishlist Every Last Grain as of the checked date. Follow the official itch.io page instead; that is where the developer publishes release news and update posts.",
+  },
+  {
+    q: "Do I need Steam to play Every Last Grain?",
+    a: "No. Oliver Kuso's 3D demo runs free in a browser on the official itch.io page, and the separate full co-op version runs in a desktop browser on Mana. Neither requires a Steam installation or account to open.",
+  },
+  {
+    q: "Is the Mana version a Steam release?",
+    a: "No. Mana is a separate browser platform hosting the full one-to-four-player co-op game. Its existence does not confirm a Steam page, Steamworks approval, a Steam release date or Steam Deck support.",
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedTime="2026-12-06"
+  modifiedTime="2026-12-05"
+>
+  <VersionBar edition="3d" />
+
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "Steam Status" },
+      ]}
+    />
+
+    <h1 class="mt-4 text-3xl sm:text-4xl">Is Every Last Grain on Steam?</h1>
+    <p class="mt-4 text-lg leading-relaxed text-sand-muted">
+      <strong>No official Steam store page was found</strong> in the first-party
+      sources checked on {SITE.checkedDate}. Oliver Kuso's official itch.io page and
+      public devlogs do not currently provide a Steam URL, release date or wishlist
+      announcement. You can still play the game free in a browser today through the
+      official links below.
+    </p>
+
+    <section class="mt-8 rounded-2xl border-2 border-sand-accent/40 bg-sand-accentSoft/60 p-6">
+      <h2 class="text-2xl">The short answer</h2>
+      <p class="mt-3 leading-relaxed text-sand-ink/90">
+        “No verified Steam page yet” is not the same as “never coming to Steam.”
+        It means there is no first-party evidence from which to quote a launch date,
+        price, wishlist button or Steam Deck status. This page will link a store page
+        only after it can be connected to the developer through an official source.
+      </p>
+      <a
+        class="ext mt-4 inline-block rounded-xl bg-sand-accent px-5 py-3 font-bold text-white no-underline"
+        href={OFFICIAL.itch}
+        target="_blank"
+        rel="noopener"
+      >
+        Play the official browser demo
+      </a>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl">Steam status at a glance</h2>
+      <div class="table-wrap mt-4">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Question</th>
+              <th>Verified status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold">Official Steam store page</td>
+              <td>No page found in the official channels checked on {SITE.checkedDate}</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Release date</td>
+              <td><span class="pending">Pending verification</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Wishlist</td>
+              <td>No verified official store page available</td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Steam price</td>
+              <td><span class="pending">Pending verification</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold">Steam Deck support</td>
+              <td><span class="pending">Pending verification</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl">What about third-party Steam release claims?</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        Some unofficial pages discuss Steam approval or suggest that a Steam launch
+        is planned. Those statements are not repeated here as fact: no supporting
+        developer announcement or official store URL was found in the checked
+        first-party material. Until that changes, they remain
+        <span class="pending">Pending verification</span>.
+      </p>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        A search result, a same-name store entry or an unsourced “coming soon” badge
+        is not enough. The safe approach is to follow
+        <a class="ext" href={OFFICIAL.itch} target="_blank" rel="noopener">Oliver Kuso's itch.io page</a>
+        and the <a class="ext" href={OFFICIAL.devlogIndex} target="_blank" rel="noopener">official devlog</a>,
+        where a genuine release announcement can be checked directly.
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl">What you can play instead right now</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <a class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline" href={OFFICIAL.itch} target="_blank" rel="noopener">
+          <span class="edition-label edition-3d w-fit">Official 3D demo</span>
+          <h3 class="mt-3 text-lg">itch.io browser build</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">Oliver Kuso's free single-player Lot Edge demo. Click Run game; no download or Steam account is needed.</p>
+        </a>
+        <a class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline" href={OFFICIAL.mana} target="_blank" rel="noopener">
+          <span class="edition-label edition-both w-fit">Full co-op · 1–4 players</span>
+          <h3 class="mt-3 text-lg">Mana browser version</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">The full shared-desert co-op game on a separate browser platform. It is not a Steam edition.</p>
+        </a>
+      </div>
+      <p class="mt-4 text-sm leading-relaxed text-sand-muted">
+        The fan-made 2.5D Oasis Edition is also browser-playable, but it is an
+        independent remake rather than an official Steam or 3D release. See the full
+        comparison on <a href="/where-to-play/">Where to Play</a>.
+      </p>
+    </section>
+
+    <OfficialMedia heading="Official game images—not Steam store assets" />
+
+    <section class="mt-10">
+      <h2 class="text-2xl">How this page will verify a future launch</h2>
+      <ol class="mt-4 list-decimal space-y-2 pl-6 leading-relaxed text-sand-muted">
+        <li>Find a store link or release statement on the developer's official itch.io page, devlog or linked official channel.</li>
+        <li>Confirm that the store identity and game title match Oliver Kuso's game rather than a same-name product.</li>
+        <li>Update the store URL, release date, price and platform details separately; unknown fields stay Pending verification.</li>
+      </ol>
+    </section>
+
+    <section class="mt-10 rounded-2xl border border-sand-border bg-sand-card p-5">
+      <h2 class="text-xl">Related guides</h2>
+      <p class="mt-2 text-sm leading-relaxed text-sand-muted">
+        Start with the <a href="/how-to-play/">controls and beginner guide</a>,
+        compare every legitimate browser option on <a href="/where-to-play/">Where to Play</a>,
+        or read our <a href="/about/#verification">verification method</a>.
+      </p>
+    </section>
+
+    <div class="mt-12">
+      <Faq items={faq} />
+    </div>
+  </div>
+</BaseLayout>

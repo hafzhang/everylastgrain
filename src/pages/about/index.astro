@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import VersionBar from "../../components/VersionBar.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import OfficialMedia from "../../components/OfficialMedia.astro";
+import { OFFICIAL, SITE } from "../../data/site";
+
+const title = "About Every Last Grain Guide: Sources & Corrections";
+const description =
+  "Meet the unofficial Every Last Grain Guide editorial team, review our first-party sourcing and verification rules, and send a correction.";
+const correctionMailto = `mailto:${SITE.correctionsEmail}?subject=Every%20Last%20Grain%20Guide%20correction`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  modifiedTime="2026-12-05"
+>
+  <VersionBar edition="both" />
+
+  <div class="mx-auto max-w-4xl px-4 py-8">
+    <Breadcrumbs
+      items={[
+        { name: "Home", href: "/" },
+        { name: "About" },
+      ]}
+    />
+
+    <h1 class="mt-4 text-3xl sm:text-4xl">About Every Last Grain Guide</h1>
+    <p class="mt-4 text-lg leading-relaxed text-sand-muted">
+      {SITE.name} is an unofficial, data-first fan guide maintained by the
+      <strong>{SITE.editorialTeam}</strong>. Our job is to help players find the real
+      game, understand its versions and check its mechanics without disguised
+      downloads, broken embeds or invented wiki data.
+    </p>
+
+    <section class="mt-8 rounded-2xl border-2 border-sand-accent/40 bg-sand-accentSoft/60 p-6">
+      <h2 class="text-2xl">Independence and authorship</h2>
+      <p class="mt-3 leading-relaxed text-sand-ink/90">
+        This site is not published by Oliver Kuso, Peakle Unlimited, itch.io, Mana or
+        the maker of the 2.5D Oasis Edition. The editorial team writes and maintains
+        the guide pages; game artwork and quoted update material remain the work of
+        their respective creators. Every Last Grain's 3D original is created by
+        Oliver Kuso, and the Oasis Edition is an independent fan remake.
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl">What we cover—and keep separate</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        <div class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <span class="edition-label edition-3d w-fit">3D Original</span>
+          <p class="mt-3 text-sm leading-relaxed text-sand-muted">Oliver Kuso's official single-player browser demo on itch.io, its controls, updates and 14 Finds.</p>
+        </div>
+        <div class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <span class="edition-label edition-both w-fit">Mana co-op</span>
+          <p class="mt-3 text-sm leading-relaxed text-sand-muted">The full one-to-four-player shared-desert game hosted on Mana, described from Mana's own listing.</p>
+        </div>
+        <div class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <span class="edition-label edition-25d w-fit">2.5D Oasis Edition</span>
+          <p class="mt-3 text-sm leading-relaxed text-sand-muted">A separate fan-made game with its own tools, relics, endings and saves. Its data never fills gaps in the 3D original.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-10" id="verification">
+      <h2 class="text-2xl">How we verify a page</h2>
+      <ol class="mt-4 space-y-4">
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">1. Start with first-party sources</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">We use <a class="ext" href={OFFICIAL.itch} target="_blank" rel="noopener">Oliver Kuso's official game page</a>, its <a class="ext" href={OFFICIAL.devlogIndex} target="_blank" rel="noopener">public devlogs</a>, <a class="ext" href={OFFICIAL.mana} target="_blank" rel="noopener">Mana's official listing</a> and the <a class="ext" href={OFFICIAL.oasis} target="_blank" rel="noopener">Oasis Edition's own site</a>. Search snippets and copied wiki tables are leads, not final evidence.</p>
+        </li>
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">2. Match each claim to its version and date</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">A mechanic is not moved between the 3D demo, Mana co-op and the fan remake without evidence. Pages show a source-check date; the current research pass is dated {SITE.checkedDate}.</p>
+        </li>
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">3. Leave unknowns visibly unresolved</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted"><span class="pending">Pending verification</span> means a name, value, location, release claim or other detail lacks sufficient first-party confirmation. We do not replace a gap with a plausible guess.</p>
+        </li>
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">4. Treat images as evidence with limits</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">Official screenshots are linked to their source. A visible object can support a description of the artwork, but it does not by itself prove an item's formal name, rarity, price or location.</p>
+        </li>
+        <li class="rounded-xl border border-sand-border bg-sand-surface p-5">
+          <h3 class="text-lg">5. Recheck when official updates arrive</h3>
+          <p class="mt-2 text-sm leading-relaxed text-sand-muted">New devlogs can supersede old instructions. For example, Update 19 changed Treasure Sense access and Update 24 clarified upgrade roles; guides must change with the source record.</p>
+        </li>
+      </ol>
+    </section>
+
+    <OfficialMedia heading="Examples of our primary visual source material" />
+
+    <section class="mt-10">
+      <h2 class="text-2xl">Publishing rules</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6 leading-relaxed text-sand-muted">
+        <li>We never embed the 3D game. Update 12 asks guides to link to the official itch.io page instead.</li>
+        <li>We never host or link unofficial installers, APKs, edited saves, cheats or purported redeem codes.</li>
+        <li>Play links go to first-party distribution pages; unofficial store lookalikes are identified without receiving outbound links.</li>
+        <li>Planned routes are not added to navigation or the sitemap before the page exists.</li>
+        <li>Corrections are based on evidence, not on making a guide look more complete than the source material allows.</li>
+      </ul>
+    </section>
+
+    <section class="mt-10 rounded-2xl border border-sand-border bg-sand-card p-6" id="corrections">
+      <h2 class="text-2xl">Send a correction</h2>
+      <p class="mt-3 leading-relaxed text-sand-muted">
+        Email <a href={correctionMailto}>{SITE.correctionsEmail}</a> with the guide
+        URL, the statement that needs review and a first-party source showing the
+        correction. A screenshot can help locate the issue, but a linked official
+        page or devlog is the most useful evidence.
+      </p>
+      <p class="mt-3 text-sm leading-relaxed text-sand-muted">
+        This inbox is for corrections to the guide, not game technical support. For
+        game bugs, use the developer's official itch.io page or
+        <a class="ext" href={OFFICIAL.discord} target="_blank" rel="noopener">official Discord</a>.
+      </p>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-2xl">Start reading</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-3">
+        <a href="/where-to-play/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline"><h3 class="text-lg">Where to Play</h3><p class="mt-2 text-sm text-sand-muted">Compare the three legitimate browser routes.</p></a>
+        <a href="/how-to-play/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline"><h3 class="text-lg">How to Play</h3><p class="mt-2 text-sm text-sand-muted">Use the official controls and beginner route.</p></a>
+        <a href="/finds/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline"><h3 class="text-lg">Finds</h3><p class="mt-2 text-sm text-sand-muted">See how verified facts and unknowns are labeled.</p></a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

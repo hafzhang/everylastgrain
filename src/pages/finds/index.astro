@@ -3,8 +3,9 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import VersionBar from "../../components/VersionBar.astro";
 import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Faq from "../../components/Faq.astro";
+import OfficialMedia from "../../components/OfficialMedia.astro";
 import { OFFICIAL, SITE } from "../../data/site";
-import { FINDS } from "../../data/original";
+import { FIND_ARTWORK, FINDS } from "../../data/original";
 import { OASIS_ENDINGS, OASIS_RELICS, OASIS_TOOLS } from "../../data/oasis";
 
 const findCount = FINDS.length;
@@ -42,7 +43,13 @@ const faq = [
 ];
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  ogType="article"
+  publishedTime="2026-12-05"
+  modifiedTime="2026-12-05"
+>
   <VersionBar edition="3d" />
 
   <div class="mx-auto max-w-5xl px-4 py-8">
@@ -101,6 +108,7 @@ const faq = [
           <thead>
             <tr>
               <th>#</th>
+              <th>Artwork</th>
               <th>Find</th>
               <th>Price</th>
               <th>Rarity</th>
@@ -113,6 +121,17 @@ const faq = [
               FINDS.map((find, i) => (
                 <tr>
                   <td class="font-bold text-sand-faint">{i + 1}</td>
+                  <td>
+                    <img
+                      src={FIND_ARTWORK[i].src}
+                      alt={FIND_ARTWORK[i].alt}
+                      width="72"
+                      height="72"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-[72px] w-[72px] rounded-lg"
+                    />
+                  </td>
                   <td class="font-semibold">
                     {find.confirmed ? (
                       <span>{find.name}</span>
@@ -142,12 +161,18 @@ const faq = [
           </tbody>
         </table>
       </div>
-      <p class="mt-3 text-xs text-sand-faint">
+      <p class="mt-3 text-xs leading-relaxed text-sand-faint">
         Table checked against official sources on {SITE.checkedDate}. Row
         count is generated from the {findCount} slots promised on the itch.io page, not
-        hardcoded into page copy.
+        hardcoded into page copy. Artwork is cropped from the
+        <a class="ext" href={OFFICIAL.itch} target="_blank" rel="noopener">official Finds screenshot</a>.
+        Seven visible object tiles illustrate otherwise unnamed rows; the official
+        question mark represents each remaining unrevealed slot. Artwork alone does
+        not confirm an item's name, price, rarity or location.
       </p>
     </section>
+
+    <OfficialMedia heading="Source screenshots for the Finds table" />
 
     <!-- How finds work -->
     <section class="mt-10 grid gap-8 lg:grid-cols-2">
@@ -192,7 +217,11 @@ const faq = [
 
     <section class="mt-10">
       <h2 class="text-2xl">Related guides</h2>
-      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <a href="/how-to-play/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline">
+          <h3 class="text-lg">How to Play</h3>
+          <p class="mt-2 text-sm text-sand-muted">Learn the official controls, Treasure Sense unlock and the final-pile rule.</p>
+        </a>
         <a href="/where-to-play/" class="rounded-xl border border-sand-border bg-sand-surface p-5 no-underline">
           <h3 class="text-lg">Where to Play</h3>
           <p class="mt-2 text-sm text-sand-muted">Compare the official 3D build, Mana co-op and the separate 2.5D edition before checking their data.</p>
